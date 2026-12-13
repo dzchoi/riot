@@ -149,7 +149,8 @@ int riotboot_flashwrite_putbytes(riotboot_flashwrite_t *state,
         if ((!flashpage_avail) || (!more)) {
 #ifdef CONFIG_RIOTBOOT_FLASHWRITE_RAW
             void *addr = flashpage_addr(state->flashpage);
-            flashpage_write((uint8_t *)addr + flashpage_pos,
+            /* A block can start in an earlier putbytes() call. */
+            flashpage_write((uint8_t *)addr + flashpage_pos - flashwrite_buffer_pos,
                             state->flashpage_buf,
                             RIOTBOOT_FLASHPAGE_BUFFER_SIZE);
 #else
