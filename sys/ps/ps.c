@@ -152,6 +152,9 @@ void ps(void)
     tlsf_walk_pool(tlsf_get_pool(_tlsf_get_global_control()), tlsf_size_walker, &sizes);
     printf("\tTotal free size: %u\n", sizes.free);
     printf("\tTotal used size: %u\n", sizes.used);
+#   elif defined(MODULE_NEWLIB_SYSCALLS_DEFAULT)
+    extern void heap_stats(void);
+    heap_stats();
 #   endif
 #endif
 
